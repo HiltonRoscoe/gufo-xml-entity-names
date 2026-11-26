@@ -1,0 +1,104 @@
+@prefix xmlent: <https://hiltonroscoe.com/ns/gufo/xmlent#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Citation records. This module imports the citation vocabulary.
+# The spine does not. These properties are bookkeeping, not the domain T-box.
+# The edition test compares cit:citedEdition with cit:modeledEdition.
+# Where they differ, the file list must not owl:imports the modeled ontology.
+
+<https://hiltonroscoe.com/ns/gufo/xmlent#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/xmlent#> ;
+    dc:title "gUFO-XML entity names citation records"@en ;
+    rdfs:comment "T2 where an ontology models a different edition. T4 where no ontology models the cited document. No import whose edition test fails."@en .
+
+xmlent:recommendation a markup:Recommendation ;
+    rdfs:label "XML Entity Definitions for Characters (3rd Edition), 7 March 2023"@en ;
+    rdfs:comment "The pinned recommendation. The errata page reports that none have been filed."@en .
+
+xmlent:errata a markup:Erratum ;
+    rdfs:label "XML Entity Definitions for Characters (3rd Edition) errata"@en ;
+    markup:amends xmlent:recommendation ;
+    rdfs:comment "The errata page linked from the recommendation. It reports that no errata have been filed. It does not add a binding class."@en .
+
+xmlent:xml10 a markup:ReferencedPublication ;
+    rdfs:label "XML entity declarations, edition not named"@en ;
+    cit:citedEdition "XML entity declarations and XML entity references; no edition is named" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    rdfs:comment "The recommendation uses XML entity declarations and XML entity references. Appendix E does not name an XML edition. That is not the Fifth Edition."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 (Fifth Edition, 26 November 2008)" .
+
+xmlent:sgml a markup:ReferencedPublication ;
+    rdfs:label "ISO/IEC 8879:1986"@en ;
+    cit:citedEdition "ISO/IEC 8879:1986" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/sgml#> ;
+    rdfs:comment "The normative entry names ISO/IEC 8879:1986. It does not name the technical corrigenda."@en .
+
+<https://hiltonroscoe.com/ns/gufo/sgml#> cit:modeledEdition "ISO 8879:1986 (E), First edition, 1986-10-15, plus Technical Corrigendum 1:1996 and Technical Corrigendum 2:1999" .
+
+xmlent:uax15 a markup:ReferencedPublication ;
+    rdfs:label "Unicode Standard Annex 15, Version 6.3.0, 2013-09-20"@en ;
+    cit:citedEdition "Unicode Standard Annex 15, Version 6.3.0, 2013-09-20" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uax15#> ;
+    rdfs:comment "The references entry labeled Unicode15 is Unicode Standard Annex 15, Version 6.3.0, dated 2013-09-20. It is not Unicode 15 and not revision 58."@en .
+
+<https://hiltonroscoe.com/ns/gufo/uax15#> cit:modeledEdition "UAX #15 revision 58, 2026-08-12, Unicode 18.0.0" .
+
+xmlent:charmodNorm a markup:ReferencedPublication ;
+    rdfs:label "Character Model for the World Wide Web 1.0: Normalization, Working Draft 1 May 2012"@en ;
+    cit:citedEdition "Character Model for the World Wide Web 1.0: Normalization, W3C Working Draft 1 May 2012" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/charmod#> ;
+    rdfs:comment "The cited document is the Normalization Working Draft. The character-model ontology models the Fundamentals Recommendation."@en .
+
+<https://hiltonroscoe.com/ns/gufo/charmod#> cit:modeledEdition "Character Model for the World Wide Web 1.0: Fundamentals, W3C Recommendation 15 February 2005" .
+
+xmlent:iso9573 a markup:ReferencedPublication ;
+    rdfs:label "ISO/IEC TR 9573-13:1991"@en ;
+    cit:citedEdition "ISO/IEC TR 9573-13:1991" ;
+    rdfs:comment "Public entity sets for mathematics and science. No ontology. The legacy names are registry rows, not classes."@en .
+
+xmlent:unicode52 a markup:ReferencedPublication ;
+    rdfs:label "The Unicode Standard, Version 5.2.0"@en ;
+    cit:citedEdition "The Unicode Standard, Version 5.2.0" ;
+    rdfs:comment "The references entry names Version 5.2.0. No ontology. Code charts are not copied into this ontology."@en .
+
+xmlent:unicode63 a markup:ReferencedPublication ;
+    rdfs:label "Unicode 6.3 update"@en ;
+    cit:citedEdition "Unicode 6.3 update" ;
+    rdfs:comment "Named in the same references entry as Version 5.2.0. No ontology."@en .
+
+xmlent:unicode15 a markup:ReferencedPublication ;
+    rdfs:label "Unicode 15"@en ;
+    cit:citedEdition "Unicode 15" ;
+    rdfs:comment "The status says this edition is based on Unicode 15 and that those updates affect only non-normative block descriptions. No ontology. Not the UAX 15 reference."@en .
+
+xmlent:unicode25 a markup:ReferencedPublication ;
+    rdfs:label "Unicode Technical Report #25, 2012-04-02"@en ;
+    cit:citedEdition "Unicode Technical Report #25, 2012-04-02" ;
+    rdfs:comment "Unicode support for mathematics. No ontology."@en .
+
+xmlent:mathml2 a markup:ReferencedPublication ;
+    rdfs:label "MathML 2.0 (Second Edition), 21 October 2003"@en ;
+    cit:citedEdition "Mathematical Markup Language (MathML) Version 2.0 (Second Edition), 21 October 2003" ;
+    rdfs:comment "Earlier entity names. No ontology of this edition. Differences stay in the registry."@en .
+
+xmlent:mathml3 a markup:ReferencedPublication ;
+    rdfs:label "MathML 3.0 2nd Edition, 10 April 2014"@en ;
+    cit:citedEdition "Mathematical Markup Language (MathML) Version 3.0 2nd Edition, 10 April 2014" ;
+    rdfs:comment "Uses the sets defined here. No ontology of this edition."@en .
+
+xmlent:html4 a markup:ReferencedPublication ;
+    rdfs:label "HTML 4.01, 24 December 1999"@en ;
+    cit:citedEdition "HTML 4.01 Specification, 24 December 1999" ;
+    rdfs:comment "Earlier entity names. No ontology of this edition."@en .
+
+xmlent:html5 a markup:ReferencedPublication ;
+    rdfs:label "HTML 5 Living Standard, 1 March 2023"@en ;
+    cit:citedEdition "HTML 5 Living Standard, 1 March 2023" ;
+    rdfs:comment "Uses these definitions. The living standard is not a dated recommendation this family models. An HTML parser's optional semicolon is not an axiom of the binding class."@en .

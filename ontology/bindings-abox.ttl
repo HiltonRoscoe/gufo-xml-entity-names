@@ -1,0 +1,35 @@
+@prefix xmlent: <https://hiltonroscoe.com/ns/gufo/xmlent#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlent#bindings-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmlent#> ;
+    dc:title "gUFO-XML entity names examples"@en ;
+    rdfs:comment "Two bindings, the language, and the combined-set public identifier. The full name table is the registry and is not copied here. No class is declared for a character. No document class is declared."@en .
+
+xmlent:recommendation a markup:Recommendation ;
+    rdfs:label "XML Entity Definitions for Characters (3rd Edition), 7 March 2023"@en ;
+    markup:defines xmlent:entityNamesLanguage ;
+    rdfs:comment "The pinned recommendation. The errata page reports that none have been filed."@en .
+
+xmlent:entityNamesLanguage a xmlent:EntityNamesLanguage ;
+    rdfs:label "entity names of the third edition"@en .
+
+xmlent:nbsp a xmlent:CharacterEntityBinding ;
+    xmlent:entityName "nbsp" ;
+    xmlent:assignedCharacters "U+00A0" ;
+    rdfs:label "no-break space binding"@en ;
+    rdfs:comment "One example individual of the binding class. A single code point. Not a class."@en .
+
+xmlent:thickSpace a xmlent:CharacterEntityBinding ;
+    xmlent:entityName "ThickSpace" ;
+    xmlent:assignedCharacters "U+205F U+200A" ;
+    rdfs:label "thick space binding"@en ;
+    rdfs:comment "One example individual whose assignment is a sequence of two code points. Still the same binding class."@en .
+
+xmlent:htmlMathmlPublicIdentifier a xmlent:VerbatimPublicIdentifier ;
+    xmlent:publicIdentifier "-//W3C//ENTITIES HTML MathML Set//EN//XML" ;
+    rdfs:label "HTML MathML set public identifier"@en ;
+    rdfs:comment "The public identifier of the combined set. The rule is that this text is copied unchanged."@en .

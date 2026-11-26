@@ -1,0 +1,147 @@
+@prefix xmlent: <https://hiltonroscoe.com/ns/gufo/xmlent#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The gate executes this file. A negative is cq:form inconsistency or disjoint.
+# A negative entailment, including an expected count of 0, fails the gate.
+<https://hiltonroscoe.com/ns/gufo/xmlent#foundational-cq> a owl:Ontology ;
+    dc:title "gUFO-XML entity names competency questions"@en ;
+    rdfs:comment "The spine imports gUFO and markup. A character-entity binding is an abstract individual and aligns with the XML entity and the SGML entity. An entity set is a gufo:Type and is disjoint with the binding. Treating the binding as an object, or the set type as an abstract-individual type, is inconsistent."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlent#cq-imports-gufo> a cq:Question ;
+    cq:id "imports-gufo" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xmlent#> owl:imports <http://purl.org/nemo/gufo#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlent#cq-imports-markup> a cq:Question ;
+    cq:id "imports-markup" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xmlent#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlent#cq-binding-abstract> a cq:Question ;
+    cq:id "example-binding-is-abstract-individual" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK {
+          <https://hiltonroscoe.com/ns/gufo/xmlent#nbsp>
+            a gufo:AbstractIndividual
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlent#cq-sequence> a cq:Question ;
+    cq:id "sequence-binding-has-two-code-points" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xmlent: <https://hiltonroscoe.com/ns/gufo/xmlent#>
+        ASK {
+          <https://hiltonroscoe.com/ns/gufo/xmlent#thickSpace>
+            a xmlent:CharacterEntityBinding ;
+            xmlent:assignedCharacters "U+205F U+200A"
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlent#cq-align-xml> a cq:Question ;
+    cq:id "binding-aligns-with-xml-entity" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK {
+          <https://hiltonroscoe.com/ns/gufo/xmlent#CharacterEntityBinding>
+            markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xml#Entity>
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlent#cq-align-sgml> a cq:Question ;
+    cq:id "binding-aligns-with-sgml-entity" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK {
+          <https://hiltonroscoe.com/ns/gufo/xmlent#CharacterEntityBinding>
+            markup:alignsWith <https://hiltonroscoe.com/ns/gufo/sgml#Entity>
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlent#cq-set-type> a cq:Question ;
+    cq:id "entity-set-is-a-type" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK {
+          <https://hiltonroscoe.com/ns/gufo/xmlent#EntitySet>
+            a gufo:Type ;
+            gufo:categorizes <https://hiltonroscoe.com/ns/gufo/xmlent#CharacterEntityBinding>
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlent#cq-language> a cq:Question ;
+    cq:id "language-is-a-formal-language" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK {
+          <https://hiltonroscoe.com/ns/gufo/xmlent#EntityNamesLanguage>
+            rdfs:subClassOf <https://hiltonroscoe.com/ns/gufo/markup#FormalLanguage>
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlent#cq-set-disjoint> a cq:Question ;
+    cq:id "entity-set-disjoint-binding" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left <https://hiltonroscoe.com/ns/gufo/xmlent#EntitySet> ;
+    cq:right <https://hiltonroscoe.com/ns/gufo/xmlent#CharacterEntityBinding> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlent#cq-set-not-binding> a cq:Question ;
+    cq:id "entity-set-is-not-a-binding" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xmlent: <https://hiltonroscoe.com/ns/gufo/xmlent#> .
+        xmlent:setAsBinding a xmlent:EntitySet , xmlent:CharacterEntityBinding .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlent#cq-set-not-abstract-type> a cq:Question ;
+    cq:id "entity-set-is-not-an-abstract-individual-type" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xmlent: <https://hiltonroscoe.com/ns/gufo/xmlent#> .
+        @prefix gufo: <http://purl.org/nemo/gufo#> .
+        xmlent:EntitySet a gufo:AbstractIndividualType .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlent#cq-binding-not-object> a cq:Question ;
+    cq:id "binding-is-not-a-storage-unit" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xmlent: <https://hiltonroscoe.com/ns/gufo/xmlent#> .
+        @prefix gufo: <http://purl.org/nemo/gufo#> .
+        xmlent:bindingAsStorageUnit a xmlent:CharacterEntityBinding , gufo:Object .
+        """ .
