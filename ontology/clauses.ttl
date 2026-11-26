@@ -1,0 +1,179 @@
+@prefix xmlent: <https://hiltonroscoe.com/ns/gufo/xmlent#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlent#clauses> a owl:Ontology ;
+    dc:title "gUFO-XML entity names clause manifest"@en ;
+    rdfs:comment "Leaf-clause enumeration of XML Entity Definitions for Characters (3rd Edition). Numbers and headings only. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+xmlent:Clause-1 a cov:Clause ;
+    cov:clauseNumber "1" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "1 Introduction"@en .
+
+xmlent:Clause-2 a cov:Clause ;
+    cov:clauseNumber "2" ;
+    cov:clauseTitle "Sets of names"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "2 Sets of names"@en .
+
+xmlent:Clause-2_1 a cov:Clause ;
+    cov:parentClause xmlent:Clause-2 ;
+    cov:clauseNumber "2.1" ;
+    cov:clauseTitle "The HTML MathML Entity Set"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.1 The HTML MathML Entity Set"@en .
+
+xmlent:Clause-2_2 a cov:Clause ;
+    cov:parentClause xmlent:Clause-2 ;
+    cov:clauseNumber "2.2" ;
+    cov:clauseTitle "Legacy Entity Sets"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.2 Legacy Entity Sets"@en .
+
+xmlent:Clause-3 a cov:Clause ;
+    cov:clauseNumber "3" ;
+    cov:clauseTitle "Unicode Character Ranges for Scientific Documents"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3 Unicode Character Ranges for Scientific Documents"@en .
+
+xmlent:Clause-4 a cov:Clause ;
+    cov:clauseNumber "4" ;
+    cov:clauseTitle "Mathematical Alphanumeric Characters"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4 Mathematical Alphanumeric Characters"@en .
+
+xmlent:Clause-5 a cov:Clause ;
+    cov:clauseNumber "5" ;
+    cov:clauseTitle "Entities for Negated and Variant Characters"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "5 Entities for Negated and Variant Characters"@en .
+
+xmlent:Clause-5_1 a cov:Clause ;
+    cov:parentClause xmlent:Clause-5 ;
+    cov:clauseNumber "5.1" ;
+    cov:clauseTitle "Negated Mathematical Characters"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.1 Negated Mathematical Characters"@en .
+
+xmlent:Clause-5_2 a cov:Clause ;
+    cov:parentClause xmlent:Clause-5 ;
+    cov:clauseNumber "5.2" ;
+    cov:clauseTitle "Variant Mathematical Characters"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.2 Variant Mathematical Characters"@en .
+
+xmlent:Clause-A a cov:Clause ;
+    cov:clauseNumber "A" ;
+    cov:clauseTitle "Special Considerations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "A Special Considerations"@en .
+
+xmlent:Clause-A_1 a cov:Clause ;
+    cov:parentClause xmlent:Clause-A ;
+    cov:clauseNumber "A.1" ;
+    cov:clauseTitle "Epsilon"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "A.1 Epsilon"@en .
+
+xmlent:Clause-A_2 a cov:Clause ;
+    cov:parentClause xmlent:Clause-A ;
+    cov:clauseNumber "A.2" ;
+    cov:clauseTitle "Phi"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "A.2 Phi"@en .
+
+xmlent:Clause-A_3 a cov:Clause ;
+    cov:parentClause xmlent:Clause-A ;
+    cov:clauseNumber "A.3" ;
+    cov:clauseTitle "Multiple Character Entities"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "A.3 Multiple Character Entities"@en .
+
+xmlent:Clause-A_4 a cov:Clause ;
+    cov:parentClause xmlent:Clause-A ;
+    cov:clauseNumber "A.4" ;
+    cov:clauseTitle "Entities Defined to be a Combining Character"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "A.4 Entities Defined to be a Combining Character"@en .
+
+xmlent:Clause-B a cov:Clause ;
+    cov:clauseNumber "B" ;
+    cov:clauseTitle "Changes"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "B Changes"@en .
+
+xmlent:Clause-C a cov:Clause ;
+    cov:clauseNumber "C" ;
+    cov:clauseTitle "Differences between these entities and earlier W3C DTDs"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "C Differences between these entities and earlier W3C DTDs"@en .
+
+xmlent:Clause-C_1 a cov:Clause ;
+    cov:parentClause xmlent:Clause-C ;
+    cov:clauseNumber "C.1" ;
+    cov:clauseTitle "Differences from XHTML 1.0"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "C.1 Differences from XHTML 1.0"@en .
+
+xmlent:Clause-C_2 a cov:Clause ;
+    cov:parentClause xmlent:Clause-C ;
+    cov:clauseNumber "C.2" ;
+    cov:clauseTitle "Differences from MathML 2.0 (second edition)"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "C.2 Differences from MathML 2.0 (second edition)"@en .
+
+xmlent:Clause-D a cov:Clause ;
+    cov:clauseNumber "D" ;
+    cov:clauseTitle "Source Files"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D Source Files"@en .
+
+xmlent:Clause-E a cov:Clause ;
+    cov:clauseNumber "E" ;
+    cov:clauseTitle "References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "E References"@en .

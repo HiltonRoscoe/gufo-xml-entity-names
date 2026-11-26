@@ -1,0 +1,105 @@
+@prefix xmlent: <https://hiltonroscoe.com/ns/gufo/xmlent#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlent#coverage> a owl:Ontology ;
+    dc:title "gUFO-XML entity names clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology. Definitions are not copied from the recommendation."@en .
+
+xmlent:Coverage-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlent:EntityNamesLanguage , xmlent:CharacterEntityBinding ;
+    rdfs:label "1 coverage"@en .
+
+xmlent:Coverage-2_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlent:EntitySet , xmlent:VerbatimPublicIdentifier ;
+    rdfs:label "2.1 coverage"@en .
+
+xmlent:Coverage-2_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 2.2 lists the legacy sets and points at their declaration files. Each row is an individual of xmlent:CharacterEntityBinding. This ontology does not declare a class for a character or a subclass for a set. The rows stay in those declaration files, which are the name registry." ;
+    rdfs:label "2.2 coverage"@en .
+
+xmlent:Coverage-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The status of this recommendation says the Unicode 15 updates affect only the non-normative descriptions of Unicode blocks. This section is that description. A block is not a subclass of xmlent:CharacterEntityBinding, and this ontology does not declare a class per block or per character." ;
+    rdfs:label "3 coverage"@en .
+
+xmlent:Coverage-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section describes mathematical alphanumeric characters. The status treats the Unicode block descriptions as non-normative. An alphanumeric character is not a new class. A binding that names one is an individual of xmlent:CharacterEntityBinding in the name registry." ;
+    rdfs:label "4 coverage"@en .
+
+xmlent:Coverage-5_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A negated name is still one xmlent:CharacterEntityBinding. The tables in this section are rows of the name registry. This ontology does not declare a class for a negated character or a class per row. A sequence that includes a combining mark is xmlent:assignedCharacters." ;
+    rdfs:label "5.1 coverage"@en .
+
+xmlent:Coverage-5_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A variant name is still one xmlent:CharacterEntityBinding. The tables in this section are rows of the name registry. This ontology does not declare a class for a variant character or a class per row." ;
+    rdfs:label "5.2 coverage"@en .
+
+xmlent:Coverage-A_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "A.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The epsilon note chooses which code point a small set of names receives. Those names are individuals of xmlent:CharacterEntityBinding in the name registry. The choice is not a second binding class." ;
+    rdfs:label "A.1 coverage"@en .
+
+xmlent:Coverage-A_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "A.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The phi note chooses which code point a small set of names receives. Those names are individuals of xmlent:CharacterEntityBinding in the name registry. The choice is not a second binding class." ;
+    rdfs:label "A.2 coverage"@en .
+
+xmlent:Coverage-A_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "A.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlent:assignedCharacters ;
+    rdfs:label "A.3 coverage"@en .
+
+xmlent:Coverage-A_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "A.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlent:assignedCharacters ;
+    rdfs:label "A.4 coverage"@en .
+
+xmlent:Coverage-B a cov:ClauseCoverage ;
+    cov:clauseNumber "B" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix B is the change log. The status says this edition does not change the normative entity definitions. The log does not add a binding class. Unicode block notes in the log are the non-normative descriptions recorded on sections 3 and 4." ;
+    rdfs:label "B coverage"@en .
+
+xmlent:Coverage-C_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "C.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix C.1 compares these bindings with the XHTML 1.0 entity set. That document is a citation. A differing code point is a registry row of xmlent:CharacterEntityBinding, not a new class." ;
+    rdfs:label "C.1 coverage"@en .
+
+xmlent:Coverage-C_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "C.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix C.2 compares these bindings with the MathML 2.0 entity set. MathML 2.0 is a citation. A differing code point is a registry row of xmlent:CharacterEntityBinding, not a new class." ;
+    rdfs:label "C.2 coverage"@en .
+
+xmlent:Coverage-D a cov:ClauseCoverage ;
+    cov:clauseNumber "D" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix D names the source files that generate the entity declaration files. Those files are the name registry. This ontology does not declare a document class for a source file and does not copy the registry rows into the reasoned graph." ;
+    rdfs:label "D coverage"@en .
+
+xmlent:Coverage-E a cov:ClauseCoverage ;
+    cov:clauseNumber "E" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix E names the incorporated documents. Each one is a citation individual in ontology/references.ttl. This appendix does not add a binding class." ;
+    rdfs:label "E coverage"@en .

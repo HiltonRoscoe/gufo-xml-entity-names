@@ -1,0 +1,34 @@
+FILE references/REC-xml-entity-names-20230307.html
+SECTIONS
+xml-entity-definitions-for-characters-3rd-nbsp-edition		  XML Entity Definitions for Characters (3rd&nbsp;Edition)
+2192	xml-entity-definitions-for-characters-3rd-nbsp-edition	  Abstract
+status-of-this-document	xml-entity-definitions-for-characters-3rd-nbsp-edition	  Status of this Document
+tochead	xml-entity-definitions-for-characters-3rd-nbsp-edition	Table of Contents
+1-introduction	xml-entity-definitions-for-characters-3rd-nbsp-edition	  1 Introduction
+setsdiv	xml-entity-definitions-for-characters-3rd-nbsp-edition	  2 Sets of names
+2-1-the-html-mathml-entity-set	setsdiv	  2.1 The HTML MathML Entity Set
+2-2-legacy-entity-sets	setsdiv	  2.2 Legacy Entity Sets
+blocksdiv	xml-entity-definitions-for-characters-3rd-nbsp-edition	  3 Unicode Character Ranges for Scientific Documents
+alphabetsdiv	xml-entity-definitions-for-characters-3rd-nbsp-edition	  4 Mathematical Alphanumeric Characters
+5-entities-for-negated-and-variant-characters	xml-entity-definitions-for-characters-3rd-nbsp-edition	  5 Entities for Negated and Variant Characters
+5-1-negated-mathematical-characters	5-entities-for-negated-and-variant-characters	  5.1 Negated Mathematical Characters
+5-2-variant-mathematical-characters	5-entities-for-negated-and-variant-characters	  5.2 Variant Mathematical Characters
+a-special-considerations	xml-entity-definitions-for-characters-3rd-nbsp-edition	  A Special Considerations
+a-1-epsilon	a-special-considerations	  A.1 Epsilon
+a-2-phi	a-special-considerations	  A.2 Phi
+a-3-multiple-character-entities	a-special-considerations	  A.3 Multiple Character Entities
+a-4-entities-defined-to-be-a-combining-character	a-special-considerations	  A.4 Entities Defined to be a Combining Character
+b-changes	xml-entity-definitions-for-characters-3rd-nbsp-edition	  B Changes
+b-1-changes-since-2014-04-10-second-edition-recommendation	b-changes	  B.1 Changes since 2014-04-10 (Second Edition Recommendation)
+b-2-changes-between-2010-04-01-and-2014-04-10-first-and-second-edition-recommendations	b-changes	  B.2 Changes between 2010-04-01 and 2014-04-10 (First and Second Edition Recommendations)
+b-3-changes-between-2010-04-01-and-2010-02-11	b-changes	  B.3 Changes between 2010-04-01 and 2010-02-11
+b-4-changes-between-2010-02-11-and-2009-11-17	b-changes	  B.4 Changes between 2010-02-11 and 2009-11-17
+b-5-changes-between-2009-11-17-and-2008-07-21	b-changes	  B.5 Changes between 2009-11-17 and 2008-07-21
+b-6-changes-between-2008-07-21-and-2007-12-14	b-changes	  B.6 Changes between 2008-07-21 and 2007-12-14
+c-differences-between-these-entities-and-earlier-w3c-dtds	xml-entity-definitions-for-characters-3rd-nbsp-edition	  C Differences between these entities and earlier W3C DTDs
+c-1-differences-from-xhtml-1-0	c-differences-between-these-entities-and-earlier-w3c-dtds	  C.1 Differences from XHTML 1.0
+c-2-differences-from-mathml-2-0-second-edition	c-differences-between-these-entities-and-earlier-w3c-dtds	  C.2 Differences from MathML 2.0 (second edition)
+d-source-files	xml-entity-definitions-for-characters-3rd-nbsp-edition	  D Source Files
+catalog	xml-entity-definitions-for-characters-3rd-nbsp-edition	  E References
+PRODUCTIONS
+PROVISIONS

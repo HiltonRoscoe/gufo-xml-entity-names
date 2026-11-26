@@ -1,0 +1,72 @@
+@prefix xmlent: <https://hiltonroscoe.com/ns/gufo/xmlent#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlent#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-XML entity names spine"@en ;
+    rdfs:comment """
+        Phase 1 spine of XML Entity Definitions for Characters (3rd Edition),
+        W3C Recommendation 7 March 2023.
+        The only imports are gUFO and markup. No domain class is declared.
+        Classes are in ontology/bindings.ttl, after the rows in docs/clause-map.md.
+        An upstream ontology is imported only when the cited edition is the
+        modeled edition and every parent axiom still holds.
+        None of the cited editions pass that test, so this spine imports no
+        upstream specification ontology.
+
+        Edition test, before any import.
+        XML. The recommendation speaks of XML entity declarations and XML
+        entity references. Appendix E does not name an XML edition.
+        https://hiltonroscoe.com/ns/gufo/xml# models XML 1.0 (Fifth Edition,
+        26 November 2008), pinned at master 2ba8a023fdf5cc8d8190048aac59ad362116597b.
+        The strings do not match. T3 does not apply: the recommendation does
+        not say that Fifth Edition axioms hold for the entity declarations it
+        uses. T2. Citation in ontology/references.ttl. markup:alignsWith in
+        ontology/alignment.ttl. Not an import. Not a subclass.
+        This ontology does not declare xml1:Entity and does not declare a
+        document class.
+        This owner axiom is false of a character-entity binding: xml1:Entity
+        is a storage unit of an XML document and a kind of object.
+
+        SGML. The normative entry names ISO/IEC 8879:1986.
+        https://hiltonroscoe.com/ns/gufo/sgml# models ISO 8879:1986 (E),
+        First edition, 1986-10-15, plus Technical Corrigendum 1:1996 and
+        Technical Corrigendum 2:1999. The strings do not match. T2.
+        Not an import. Not a subclass.
+        This owner axiom is false of a character-entity binding: sgml:Entity
+        is a named storage object.
+
+        Unicode Standard Annex 15, Version 6.3.0, 2013-09-20, is not
+        UAX #15 revision 58, 2026-08-12, Unicode 18.0.0. T2. Not an import.
+        This ontology does not declare a normalization form.
+        Character Model for the World Wide Web 1.0: Normalization, Working
+        Draft 1 May 2012, is not the Fundamentals Recommendation of
+        15 February 2005. T2. Not an import.
+        Unicode 5.2.0, the Unicode 6.3 update, Unicode 15, ISO/IEC TR
+        9573-13:1991, UTR #25, MathML 2.0, MathML 3.0, HTML 4.01, and the
+        HTML Living Standard of 1 March 2023 have no ontology of the cited
+        edition. T4.
+
+        One class covers every character-entity binding. The name table is
+        the registry of entity files, not a class per character.
+        A class that classifies bindings is a gufo:Type. It is not a
+        gufo:AbstractIndividualType and not a subclass of the binding.
+        Follow gufo-harness/docs/gufo-use-rules.md for the gUFO stereotype of
+        each class. Do not paste specification text.
+        Publication, formal language, constraint, violation, amends, and alignsWith
+        stay in https://hiltonroscoe.com/ns/gufo/markup#.
+        xmlent:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+    """@en .
+
+xmlent:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .

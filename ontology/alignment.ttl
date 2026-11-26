@@ -1,0 +1,29 @@
+@prefix xmlent: <https://hiltonroscoe.com/ns/gufo/xmlent#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix sgml: <https://hiltonroscoe.com/ns/gufo/sgml#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# T2 already matched for XML 1.0 and for ISO 8879.
+# This module does not owl:imports either ontology, and it does not subclass
+# their classes. markup:alignsWith is the alignment property declared in
+# gufo-markup. It is not declared again here.
+#
+# xml1:Entity. This owner axiom is false of xmlent:CharacterEntityBinding:
+# an XML entity is a storage unit of an XML document.
+# sgml:Entity. This owner axiom is false of xmlent:CharacterEntityBinding:
+# an SGML entity is a named storage object.
+# The binding is the name-to-character assignment. It is not a document.
+# This module does not declare xml1:Entity, sgml:Entity, or a document class.
+# UAX #15 and the character model are citations without a same-idea class,
+# so this module does not align a normalization form.
+
+<https://hiltonroscoe.com/ns/gufo/xmlent#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmlent#> ;
+    dc:title "gUFO-XML entity names alignment"@en ;
+    rdfs:comment "Alignment only. Same idea, different constraints. Not an import and not a subclass."@en .
+
+xmlent:CharacterEntityBinding markup:alignsWith xml1:Entity .
+xmlent:CharacterEntityBinding markup:alignsWith sgml:Entity .

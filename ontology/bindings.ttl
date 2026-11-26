@@ -1,0 +1,112 @@
+@prefix xmlent: <https://hiltonroscoe.com/ns/gufo/xmlent#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+skos:definition a owl:AnnotationProperty .
+
+# Reference rows, before the axioms. Particular, then stereotype, on every class.
+#
+# XML. T2. Cited edition "XML entity declarations and XML entity references; no edition is named".
+# Modeled edition "XML 1.0 (Fifth Edition, 26 November 2008)".
+# This module does not owl:imports https://hiltonroscoe.com/ns/gufo/xml#.
+# It does not declare xml1:Entity and it does not declare a document class.
+# This owner axiom is false of xmlent:CharacterEntityBinding: xml1:Entity is a
+# storage unit of an XML document and a gufo:Kind of gufo:Object.
+# A character-entity binding is a name assigned to a Unicode character or
+# sequence. It is not that storage unit. The alignment module states
+# markup:alignsWith. That triple is not a subclass.
+#
+# SGML. T2. Cited edition "ISO/IEC 8879:1986".
+# Modeled edition "ISO 8879:1986 (E), First edition, 1986-10-15, plus
+# Technical Corrigendum 1:1996 and Technical Corrigendum 2:1999".
+# This module does not owl:imports https://hiltonroscoe.com/ns/gufo/sgml#.
+# It does not declare sgml:Entity.
+# This owner axiom is false of xmlent:CharacterEntityBinding: sgml:Entity is
+# a named storage object, a collection of characters referenced as a unit in
+# a document. The alignment module states markup:alignsWith. Not a subclass.
+#
+# UAX #15. T2. Cited edition "Unicode Standard Annex 15, Version 6.3.0, 2013-09-20".
+# Modeled edition "UAX #15 revision 58, 2026-08-12, Unicode 18.0.0".
+# This module does not import https://hiltonroscoe.com/ns/gufo/uax15#.
+# It does not declare a normalization form.
+#
+# Character Model Normalization. T2.
+# Cited edition "Character Model for the World Wide Web 1.0: Normalization, W3C Working Draft 1 May 2012".
+# Modeled edition "Character Model for the World Wide Web 1.0: Fundamentals, W3C Recommendation 15 February 2005".
+# This module does not import https://hiltonroscoe.com/ns/gufo/charmod#.
+# It does not declare a character-model class.
+#
+# Unicode 5.2.0, the Unicode 6.3 update, Unicode 15, ISO/IEC TR 9573-13:1991,
+# UTR #25, MathML 2.0, MathML 3.0, HTML 4.01, and HTML 5 Living Standard,
+# 1 March 2023. T4. No ontology of the cited edition. Not an import.
+
+<https://hiltonroscoe.com/ns/gufo/xmlent#bindings> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmlent#> ;
+    dc:title "gUFO-XML entity names bindings"@en ;
+    rdfs:comment "One class for a character-entity binding, the type that classifies sets of those bindings, and the public-identifier rule. The spine imports gUFO and markup only."@en .
+
+xmlent:EntityNamesLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "entity names language"@en ;
+    skos:definition "The rule-set of this recommendation: a name is assigned a Unicode character or a sequence of characters, and each set of names is published as entity declarations. The publication that states the rules is an object. The language is not a document."@en ;
+    cov:clauseNumber "1" ;
+    rdfs:comment "Abstract individual, then gufo:AbstractIndividualType. The language is not the recommendation object and not a document class."@en .
+
+xmlent:CharacterEntityBinding a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "character-entity binding"@en ;
+    skos:definition "A name assigned to one Unicode character or to a sequence of Unicode characters. Every named character in this recommendation is an individual of this one class."@en ;
+    cov:clauseNumber "1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. One class for every character-entity binding. The name table is a registry of individuals of this class, not a class per character. This owner axiom is false: xml1:Entity is a storage unit of an XML document. This owner axiom is false: sgml:Entity is a named storage object. This class is not a subclass of either, and this module does not import those ontologies. This class is not a document."@en .
+
+xmlent:entityName a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain xmlent:CharacterEntityBinding ;
+    rdfs:range xsd:string ;
+    rdfs:label "entity name"@en ;
+    skos:definition "The mnemonic name of one character-entity binding."@en ;
+    cov:clauseNumber "1" .
+
+xmlent:assignedCharacters a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain xmlent:CharacterEntityBinding ;
+    rdfs:range xsd:string ;
+    rdfs:label "assigned characters"@en ;
+    skos:definition "The Unicode scalar values assigned to one character-entity binding, written as one or more U+ code points separated by spaces. A sequence of more than one code point is still this value. A combining mark is a code point in this value, not a second binding class."@en ;
+    cov:clauseNumber "A.3" ;
+    cov:clauseNumber "A.4" ;
+    rdfs:comment "One functional literal. A multi-character assignment and a combining character stay on this property. They are not subclasses of the binding."@en .
+
+xmlent:EntitySet a owl:Class , gufo:Type ;
+    a [ owl:complementOf gufo:AbstractIndividualType ] ;
+    gufo:categorizes xmlent:CharacterEntityBinding ;
+    rdfs:label "entity set"@en ;
+    skos:definition "A higher-order type whose instances would be sets of character-entity bindings, such as the combined HTML and MathML set or a legacy set. The set classifies bindings. It is not itself a binding."@en ;
+    cov:clauseNumber "2.1" ;
+    rdfs:comment "No particular. Stereotype: gufo:Type only. A classifying class is a gufo:Type. It is not a gufo:AbstractIndividualType. It is not a subclass of xmlent:CharacterEntityBinding, the individual it classifies. The name table does not declare a subclass per set or a class per character. Set membership stays in the registry."@en .
+
+xmlent:VerbatimPublicIdentifier a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "verbatim public identifier"@en ;
+    skos:definition "A rule that the public identifier of an entity set is copied unchanged when a document type incorporates that set. The system identifier may be local. The rule is not a binding and not a document."@en ;
+    cov:clauseNumber "2.1" ;
+    rdfs:comment "Abstract individual, then gufo:AbstractIndividualType. The identifier literal is the content of the rule. It is not a quality of an endurant."@en .
+
+xmlent:publicIdentifier a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain xmlent:VerbatimPublicIdentifier ;
+    rdfs:range xsd:string ;
+    rdfs:label "public identifier"@en ;
+    skos:definition "The public identifier text that the verbatim-public-identifier rule requires a document type to copy unchanged."@en ;
+    cov:clauseNumber "2.1" .
+
+xmlent:CharacterEntityBinding owl:disjointWith xmlent:EntitySet ,
+        xmlent:EntityNamesLanguage ,
+        xmlent:VerbatimPublicIdentifier ,
+        gufo:Object .
+
+xmlent:EntitySet owl:disjointWith xmlent:EntityNamesLanguage ,
+        xmlent:VerbatimPublicIdentifier .
