@@ -1,0 +1,8 @@
+{
+  "title": "gufo-xml-entity-names",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "alignment": "alignment.ttl",
+    "bindings": "bindings.ttl"
+  }
+}
